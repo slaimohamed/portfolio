@@ -4,17 +4,58 @@ rules_version = '2';
 // Assumed Data Model
 // ===============================================================
 //
+// This security rules file assumes the following data structures:
+//
 // Collection: projects
 // Document ID: {projectId} (auto-generated or slug)
 // Fields:
 //   - title: string (required, 1..100 chars) - Project title
-//   - category: string (required, enum: ['web', 'mobile', 'networking', 'games', 'other']) - Project category
+//   - category: string (required, enum: ['web', 'mobile', 'security', 'networking', 'games', 'other']) - Project category
 //   - description: string (required, 1..600 chars) - Project summary/description
-//   - techStack: list (optional, max 8 items) - Technologies used
-//   - imageUrl: string (optional, max 500 chars) - Cover image URL
-//   - projectUrl: string (optional, max 500 chars) - Live demo or repository URL
-//   - ownerUid: string (required, immutable, must match request.auth.uid) - Creator UID
+//   - techStack: list<string> (optional, max 8 items, each 1..100 chars) - Technologies used
+//   - imageUrl: string (optional, 0..500 chars) - Cover image URL or relative asset path
+//   - projectUrl: string (optional, 0..500 chars) - Live demo, repository URL, or relative page path
+//   - order: int (optional, 0..1000) - Display sort order
+//   - ownerUid: string (required, immutable, must equal request.auth.uid) - Creator UID
 //   - createdAt: timestamp (required, immutable) - Creation timestamp
+//
+// Collection: skills
+// Document ID: {skillId} (auto-generated or slug)
+// Fields:
+//   - title: string (required, 1..100 chars) - Skill category title
+//   - iconKey: string (required, enum: ['code', 'server', 'mobile', 'database', 'shield']) - Icon identifier
+//   - isWide: bool (required) - Whether the skill card spans wide layout
+//   - items: list<string> (required, 1..15 items, each 1..300 chars) - Skill bullet entries
+//   - order: int (required, 0..100) - Display sort order
+//   - ownerUid: string (required, immutable, must equal request.auth.uid) - Creator UID
+//   - createdAt: timestamp (optional) - Creation timestamp
+//
+// Collection: certificates
+// Document ID: {certId} (auto-generated or slug)
+// Fields:
+//   - type: string (required, enum: ['cv', 'certificate']) - Credential document type
+//   - badge: string (required, 1..60 chars) - Issuer or category badge label
+//   - title: string (required, 1..120 chars) - Credential or CV title
+//   - description: string (required, 1..600 chars) - Credential summary/description
+//   - techStack: list<string> (optional, max 8 items, each 1..100 chars) - Associated skills/tags
+//   - imageUrl: string (required, 1..500 chars) - Certificate/CV image URL or relative asset path
+//   - verifyUrl: string (optional, 0..500 chars) - External verification URL
+//   - order: int (required, 0..100) - Display sort order
+//   - ownerUid: string (required, immutable, must equal request.auth.uid) - Creator UID
+//   - createdAt: timestamp (optional) - Creation timestamp
+//
+// Collection: profile
+// Document ID: {docId} (e.g., 'main')
+// Fields:
+//   - name: string (required, 1..100 chars) - Public display name
+//   - role: string (required, 1..120 chars) - Public headline/role
+//   - availability: string (optional, 0..120 chars) - Public availability badge text
+//   - about: string (required, 1..1000 chars) - Public biography/about summary
+//   - email: string (required, 1..150 chars) - Public portfolio contact email
+//   - phone: string (optional, 0..50 chars) - Public portfolio contact phone
+//   - linkedinUrl: string (optional, 0..300 chars) - Public LinkedIn profile URL
+//   - ownerUid: string (required, immutable, must equal request.auth.uid) - Creator UID
+//   - updatedAt: timestamp (optional) - Last update timestamp
 //
 // ===============================================================
 
@@ -30,7 +71,7 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Check if the authenticated user is the portfolio admin (provisioned admin UID or verified Google Sign-In fallback)
+    // Check if the authenticated user is the authorized portfolio admin
     function isAdmin() {
       return isAuthenticated() &&
              (request.auth.uid == '75bMeufvcBhcqyA2WpV2B4xpsom1' ||
@@ -38,13 +79,19 @@ service cloud.firestore {
                request.auth.token.email_verified == true));
     }
 
-    // Check if user owns the resource based on its ownerUid field
+    // Check if user owns the existing resource based on its ownerUid field
     function isDocOwner() {
       return isAuthenticated() &&
              request.auth.uid == resource.data.ownerUid;
     }
 
-    // Ensure ownerUid is not modified on update
+    // Verify ownerUid matches the authenticated user on incoming writes
+    function uidUnchanged(data) {
+      return data.ownerUid is string &&
+             data.ownerUid == request.auth.uid;
+    }
+
+    // Ensure ownerUid field is not modified on update
     function uidNotModified() {
       return !('ownerUid' in request.resource.data) ||
              request.resource.data.ownerUid == resource.data.ownerUid;
@@ -60,7 +107,7 @@ service cloud.firestore {
       return request.resource.data.keys().hasAll(fields);
     }
 
-    // Validate string length bounds
+    // Validate required string field length bounds
     function validStringLength(data, field, minLen, maxLen) {
       return data[field] is string &&
              data[field].size() >= minLen &&
@@ -73,10 +120,70 @@ service cloud.firestore {
              (data[field] is string && data[field].size() <= maxLen);
     }
 
-    // Validate optional list field (if present, must be list within max size)
-    function isValidOptionalList(data, field, maxSize) {
+    // Validate required integer field within [minVal, maxVal]
+    function isValidIntRange(data, field, minVal, maxVal) {
+      return data[field] is int &&
+             data[field] >= minVal &&
+             data[field] <= maxVal;
+    }
+
+    // Validate optional integer field within [minVal, maxVal]
+    function isValidOptionalIntRange(data, field, minVal, maxVal) {
       return !(field in data) ||
-             (data[field] is list && data[field].size() <= maxSize);
+             (data[field] is int &&
+              data[field] >= minVal &&
+              data[field] <= maxVal);
+    }
+
+    // Validate optional timestamp field
+    function isValidOptionalTimestamp(data, field) {
+      return !(field in data) ||
+             data[field] is timestamp;
+    }
+
+    // Validate a single list element at index (if present) is a bounded string
+    function isValidStringElement(items, index, minLen, maxLen) {
+      return items.size() <= index ||
+             (items[index] is string &&
+              items[index].size() >= minLen &&
+              items[index].size() <= maxLen);
+    }
+
+    // Validate optional techStack list (max 8 strings, each 1..100 chars)
+    function isValidOptionalTechStack(data, field) {
+      return !(field in data) ||
+             (data[field] is list &&
+              data[field].size() <= 8 &&
+              isValidStringElement(data[field], 0, 1, 100) &&
+              isValidStringElement(data[field], 1, 1, 100) &&
+              isValidStringElement(data[field], 2, 1, 100) &&
+              isValidStringElement(data[field], 3, 1, 100) &&
+              isValidStringElement(data[field], 4, 1, 100) &&
+              isValidStringElement(data[field], 5, 1, 100) &&
+              isValidStringElement(data[field], 6, 1, 100) &&
+              isValidStringElement(data[field], 7, 1, 100));
+    }
+
+    // Validate required skill items list (1..15 strings, each 1..300 chars)
+    function isValidSkillItems(items) {
+      return items is list &&
+             items.size() >= 1 &&
+             items.size() <= 15 &&
+             isValidStringElement(items, 0, 1, 300) &&
+             isValidStringElement(items, 1, 1, 300) &&
+             isValidStringElement(items, 2, 1, 300) &&
+             isValidStringElement(items, 3, 1, 300) &&
+             isValidStringElement(items, 4, 1, 300) &&
+             isValidStringElement(items, 5, 1, 300) &&
+             isValidStringElement(items, 6, 1, 300) &&
+             isValidStringElement(items, 7, 1, 300) &&
+             isValidStringElement(items, 8, 1, 300) &&
+             isValidStringElement(items, 9, 1, 300) &&
+             isValidStringElement(items, 10, 1, 300) &&
+             isValidStringElement(items, 11, 1, 300) &&
+             isValidStringElement(items, 12, 1, 300) &&
+             isValidStringElement(items, 13, 1, 300) &&
+             isValidStringElement(items, 14, 1, 300);
     }
 
     // Validate that immutable fields have not changed on update
@@ -85,7 +192,7 @@ service cloud.firestore {
     }
 
     // ===============================================================
-    // Domain Validators
+    // Domain Validators (Used in BOTH create and update)
     // ===============================================================
 
     function isValidProject(data) {
@@ -96,6 +203,7 @@ service cloud.firestore {
                'techStack',
                'imageUrl',
                'projectUrl',
+               'order',
                'ownerUid',
                'createdAt'
              ]) &&
@@ -108,14 +216,107 @@ service cloud.firestore {
              ]) &&
              validStringLength(data, 'title', 1, 100) &&
              data.category is string &&
-             data.category in ['web', 'mobile', 'networking', 'games', 'other'] &&
+             data.category in ['web', 'mobile', 'security', 'networking', 'games', 'other'] &&
              validStringLength(data, 'description', 1, 600) &&
-             data.ownerUid is string &&
-             data.ownerUid == request.auth.uid &&
+             uidUnchanged(data) &&
              data.createdAt is timestamp &&
-             isValidOptionalList(data, 'techStack', 8) &&
+             isValidOptionalTechStack(data, 'techStack') &&
              isValidOptionalString(data, 'imageUrl', 500) &&
-             isValidOptionalString(data, 'projectUrl', 500);
+             isValidOptionalString(data, 'projectUrl', 500) &&
+             isValidOptionalIntRange(data, 'order', 0, 1000);
+    }
+
+    function isValidSkill(data) {
+      return hasOnlyAllowedFields([
+               'title',
+               'iconKey',
+               'isWide',
+               'items',
+               'order',
+               'ownerUid',
+               'createdAt'
+             ]) &&
+             hasRequiredFields([
+               'title',
+               'iconKey',
+               'isWide',
+               'items',
+               'order',
+               'ownerUid'
+             ]) &&
+             validStringLength(data, 'title', 1, 100) &&
+             data.iconKey is string &&
+             data.iconKey in ['code', 'server', 'mobile', 'database', 'shield'] &&
+             data.isWide is bool &&
+             isValidSkillItems(data.items) &&
+             isValidIntRange(data, 'order', 0, 100) &&
+             uidUnchanged(data) &&
+             isValidOptionalTimestamp(data, 'createdAt');
+    }
+
+    function isValidCertificate(data) {
+      return hasOnlyAllowedFields([
+               'type',
+               'badge',
+               'title',
+               'description',
+               'techStack',
+               'imageUrl',
+               'verifyUrl',
+               'order',
+               'ownerUid',
+               'createdAt'
+             ]) &&
+             hasRequiredFields([
+               'type',
+               'badge',
+               'title',
+               'description',
+               'imageUrl',
+               'order',
+               'ownerUid'
+             ]) &&
+             data.type is string &&
+             data.type in ['cv', 'certificate'] &&
+             validStringLength(data, 'badge', 1, 60) &&
+             validStringLength(data, 'title', 1, 120) &&
+             validStringLength(data, 'description', 1, 600) &&
+             validStringLength(data, 'imageUrl', 1, 500) &&
+             isValidIntRange(data, 'order', 0, 100) &&
+             uidUnchanged(data) &&
+             isValidOptionalTechStack(data, 'techStack') &&
+             isValidOptionalString(data, 'verifyUrl', 500) &&
+             isValidOptionalTimestamp(data, 'createdAt');
+    }
+
+    function isValidProfile(data) {
+      return hasOnlyAllowedFields([
+               'name',
+               'role',
+               'availability',
+               'about',
+               'email',
+               'phone',
+               'linkedinUrl',
+               'ownerUid',
+               'updatedAt'
+             ]) &&
+             hasRequiredFields([
+               'name',
+               'role',
+               'about',
+               'email',
+               'ownerUid'
+             ]) &&
+             validStringLength(data, 'name', 1, 100) &&
+             validStringLength(data, 'role', 1, 120) &&
+             validStringLength(data, 'about', 1, 1000) &&
+             validStringLength(data, 'email', 1, 150) &&
+             uidUnchanged(data) &&
+             isValidOptionalString(data, 'availability', 120) &&
+             isValidOptionalString(data, 'phone', 50) &&
+             isValidOptionalString(data, 'linkedinUrl', 300) &&
+             isValidOptionalTimestamp(data, 'updatedAt');
     }
 
     // ===============================================================
@@ -140,7 +341,58 @@ service cloud.firestore {
                        isDocOwner();
     }
 
-    // Default deny all other collections and documents
+    match /skills/{skillId} {
+      // Public portfolio visitors can read published skill categories
+      allow read: if true;
+
+      // Only the authenticated admin can create, update, or delete their skills
+      allow create: if isAdmin() &&
+                       isValidSkill(request.resource.data);
+
+      allow update: if isAdmin() &&
+                       isDocOwner() &&
+                       uidNotModified() &&
+                       isValidSkill(request.resource.data);
+
+      allow delete: if isAdmin() &&
+                       isDocOwner();
+    }
+
+    match /certificates/{certId} {
+      // Public portfolio visitors can read published CV and certificate entries
+      allow read: if true;
+
+      // Only the authenticated admin can create, update, or delete their credentials
+      allow create: if isAdmin() &&
+                       isValidCertificate(request.resource.data);
+
+      allow update: if isAdmin() &&
+                       isDocOwner() &&
+                       uidNotModified() &&
+                       isValidCertificate(request.resource.data);
+
+      allow delete: if isAdmin() &&
+                       isDocOwner();
+    }
+
+    match /profile/{docId} {
+      // Public portfolio visitors can read the public portfolio profile & contact info
+      allow read: if true;
+
+      // Only the authenticated admin can create, update, or delete their profile document
+      allow create: if isAdmin() &&
+                       isValidProfile(request.resource.data);
+
+      allow update: if isAdmin() &&
+                       isDocOwner() &&
+                       uidNotModified() &&
+                       isValidProfile(request.resource.data);
+
+      allow delete: if isAdmin() &&
+                       isDocOwner();
+    }
+
+    // Default deny all other collections and subcollections
     match /{document=**} {
       allow read, write: if false;
     }

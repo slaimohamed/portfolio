@@ -59,6 +59,8 @@ const scrollProgress = document.querySelector('.scroll-progress');
 
 const filterButtons = document.querySelectorAll('.filter-btn');
 const projectGrid = document.getElementById('project-grid');
+const skillsGrid = document.querySelector('.skills-grid');
+const aboutParagraph = document.querySelector('.about p');
 
 const openAdminBtn = document.getElementById('open-admin-btn');
 const openAdminLabel = document.getElementById('open-admin-label');
@@ -279,6 +281,7 @@ function formatCategoryLabel(category) {
     const labels = {
         web: 'Web',
         mobile: 'Mobile',
+        security: 'Security',
         networking: 'Networking',
         games: 'Games',
         other: 'Project'
@@ -386,18 +389,82 @@ function buildCloudProjectCard(project) {
 }
 
 function renderCloudProjects() {
-    if (!projectGrid) return;
-    projectGrid.querySelectorAll('[data-cloud-project]').forEach((node) => node.remove());
+    if (!projectGrid || cloudProjects.length === 0) return;
+
+    const sorted = [...cloudProjects].sort((a, b) => {
+        const orderA = typeof a.order === 'number' ? a.order : 0;
+        const orderB = typeof b.order === 'number' ? b.order : 0;
+        if (orderA !== orderB) return orderA - orderB;
+        const timeA = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+        const timeB = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+        return timeB - timeA;
+    });
 
     const fragment = document.createDocumentFragment();
-    cloudProjects.forEach((project) => {
+    sorted.forEach((project) => {
         fragment.appendChild(buildCloudProjectCard(project));
     });
-    projectGrid.prepend(fragment);
+    projectGrid.replaceChildren(fragment);
 }
 
-// --- Firestore Real-Time Subscription ---
-function subscribeToProjects() {
+// --- Render Cloud Firestore Skills Safely ---
+const SKILL_ICON_PATHS = {
+    code: '<polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline>',
+    server: '<rect x="2" y="3" width="20" height="6" rx="2"></rect><rect x="2" y="15" width="20" height="6" rx="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line>',
+    mobile: '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line>',
+    database: '<ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>'
+};
+
+function buildSkillCard(skill, index) {
+    const article = document.createElement('article');
+    article.className = `skill-card is-visible${skill.isWide ? ' skill-card-wide' : ''}`;
+    const headingId = `skill-cloud-${index}`;
+    article.setAttribute('aria-labelledby', headingId);
+
+    const header = document.createElement('div');
+    header.className = 'skill-card-header';
+
+    const iconWrap = document.createElement('div');
+    iconWrap.className = 'skill-icon';
+    iconWrap.setAttribute('aria-hidden', 'true');
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.innerHTML = SKILL_ICON_PATHS[skill.iconKey] || SKILL_ICON_PATHS.code;
+    iconWrap.appendChild(svg);
+
+    const h4 = document.createElement('h4');
+    h4.id = headingId;
+    h4.textContent = skill.title || 'Skill Category';
+
+    header.appendChild(iconWrap);
+    header.appendChild(h4);
+
+    const ul = document.createElement('ul');
+    ul.className = `skill-list${skill.isWide ? ' skill-list-columns' : ''}`;
+    if (Array.isArray(skill.items)) {
+        skill.items.forEach((item) => {
+            if (typeof item === 'string' && item.trim()) {
+                const li = document.createElement('li');
+                li.textContent = item.trim();
+                ul.appendChild(li);
+            }
+        });
+    }
+
+    article.appendChild(header);
+    article.appendChild(ul);
+    return article;
+}
+
+// --- Firestore Real-Time Subscriptions ---
+function subscribeToPortfolioContent() {
     const projectsQuery = query(collection(db, 'projects'), orderBy('createdAt', 'desc'));
     onSnapshot(
         projectsQuery,
@@ -412,9 +479,41 @@ function subscribeToProjects() {
             console.warn('Firestore projects listener notice:', error.code || error.message);
         }
     );
+
+    if (skillsGrid) {
+        const skillsQuery = query(collection(db, 'skills'), orderBy('order', 'asc'));
+        onSnapshot(
+            skillsQuery,
+            (snapshot) => {
+                if (snapshot.empty) return;
+                const frag = document.createDocumentFragment();
+                snapshot.docs.forEach((docSnap, idx) => {
+                    frag.appendChild(buildSkillCard(docSnap.data(), idx));
+                });
+                skillsGrid.replaceChildren(frag);
+            },
+            (error) => {
+                console.warn('Firestore skills listener notice:', error.code || error.message);
+            }
+        );
+    }
+
+    if (aboutParagraph) {
+        onSnapshot(
+            doc(db, 'profile', 'main'),
+            (docSnap) => {
+                if (!docSnap.exists()) return;
+                const data = docSnap.data();
+                if (data.about) aboutParagraph.textContent = data.about;
+            },
+            (error) => {
+                console.warn('Firestore profile listener notice:', error.code || error.message);
+            }
+        );
+    }
 }
 
-subscribeToProjects();
+subscribeToPortfolioContent();
 
 // --- Open Admin / Publisher Flow ---
 function openPublisherOrLogin() {
