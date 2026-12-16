@@ -10,7 +10,12 @@
       "emailPassword": true,
       "googleSignIn": {
         "oAuthBrandDisplayName": "Mohamed Adel Portfolio",
-        "supportEmail": "mohmedelwakil993@gmail.com"
+        "supportEmail": "mohmedelwakil993@gmail.com",
+        "authorizedRedirectUris": [
+          "https://my-portfolio-6364a.firebaseapp.com/__/auth/handler",
+          "https://slaimohamed.github.io",
+          "http://localhost"
+        ]
       }
     }
   },
