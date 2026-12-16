@@ -42,7 +42,9 @@ const firebaseConfig = {
     measurementId: 'G-M536Y6KP0G'
 };
 
-const ADMIN_EMAIL = 'mohmedelwakil993@gmail.com';
+const ADMIN_UID = '75bMeufvcBhcqyA2WpV2B4xpsom1';
+const ADMIN_GOOGLE_EMAIL = 'mohmedelwakil993@gmail.com';
+const USERNAME_AUTH_DOMAIN = 'admin.portfolio.local';
 const DEFAULT_PROJECT_IMAGE = './assets/banner.png';
 
 const app = initializeApp(firebaseConfig);
@@ -259,7 +261,18 @@ function sanitizeUrl(rawUrl, fallback = '') {
 
 // --- Render Cloud Firestore Projects Safely ---
 function isAdminUser(user) {
-    return Boolean(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL);
+    if (!user) return false;
+    if (user.uid === ADMIN_UID) return true;
+    return Boolean(user.email && user.email.toLowerCase() === ADMIN_GOOGLE_EMAIL);
+}
+
+function formatAdminIdentity(user) {
+    if (!user) return '';
+    if (user.displayName) return user.displayName;
+    if (user.email && user.email.endsWith(`@${USERNAME_AUTH_DOMAIN}`)) {
+        return user.email.slice(0, -(USERNAME_AUTH_DOMAIN.length + 1));
+    }
+    return user.email || 'Admin';
 }
 
 function formatCategoryLabel(category) {
@@ -433,7 +446,7 @@ onAuthStateChanged(auth, (user) => {
         openAdminLabel.textContent = adminActive ? 'Publish ✓' : 'Publish';
     }
     if (signedInUserLabel) {
-        signedInUserLabel.textContent = adminActive ? `Signed in as ${user.email}` : '';
+        signedInUserLabel.textContent = adminActive ? `Signed in as ${formatAdminIdentity(user)}` : '';
     }
 
     if (user && !adminActive) {
@@ -450,10 +463,10 @@ onAuthStateChanged(auth, (user) => {
 function mapAuthError(error) {
     const code = error?.code || '';
     if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
-        return 'Invalid email or password.';
+        return 'Invalid username or password.';
     }
     if (code === 'auth/invalid-email') {
-        return 'Please enter a valid email address.';
+        return 'Please enter a valid username.';
     }
     if (code === 'auth/too-many-requests') {
         return 'Too many failed attempts. Please wait a moment and try again.';
@@ -462,9 +475,16 @@ function mapAuthError(error) {
         return 'Google sign-in was cancelled.';
     }
     if (code === 'auth/unauthorized-domain') {
-        return 'Add this domain to Firebase Console > Authentication > Settings > Authorized domains.';
+        return 'Use your username & password below, or authorize this domain in Firebase Console.';
     }
     return 'Authentication failed. Please verify your credentials.';
+}
+
+function resolveIdentifierToEmail(rawIdentifier) {
+    const cleaned = rawIdentifier.trim();
+    if (!cleaned) return '';
+    if (cleaned.includes('@')) return cleaned;
+    return `${cleaned.toLowerCase()}@${USERNAME_AUTH_DOMAIN}`;
 }
 
 if (loginForm) {
@@ -472,13 +492,15 @@ if (loginForm) {
         event.preventDefault();
         if (loginError) loginError.textContent = '';
 
-        const email = document.getElementById('admin-email')?.value.trim() || '';
+        const rawIdentifier = document.getElementById('admin-username')?.value.trim() || '';
         const password = document.getElementById('admin-password')?.value || '';
 
-        if (!email || !password) {
-            if (loginError) loginError.textContent = 'Please enter both your email and password.';
+        if (!rawIdentifier || !password) {
+            if (loginError) loginError.textContent = 'Please enter both your username and password.';
             return;
         }
+
+        const authEmail = resolveIdentifierToEmail(rawIdentifier);
 
         if (loginSubmitBtn) {
             loginSubmitBtn.disabled = true;
@@ -486,7 +508,7 @@ if (loginForm) {
         }
 
         try {
-            const cred = await signInWithEmailAndPassword(auth, email, password);
+            const cred = await signInWithEmailAndPassword(auth, authEmail, password);
             if (!isAdminUser(cred.user)) {
                 await signOut(auth);
                 if (loginError) loginError.textContent = 'Only the portfolio owner can publish projects.';
