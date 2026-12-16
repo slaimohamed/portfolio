@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Multi-Server Queueing and Discrete-Event Simulation Engine">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0d14"/>
+      <stop offset="100%" stop-color="#161e2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg2)"/>
+  <rect x="48" y="42" width="704" height="366" rx="18" fill="#0f1420" stroke="#ffb347" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="82" y="92" fill="#FF8C00" font-family="Segoe UI, sans-serif" font-size="25" font-weight="700">Discrete-Event Multi-Server Queue Simulator</text>
+  <text x="82" y="120" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="15">Python &amp; CustomTkinter • FCFS / LCFS / Priority Scheduling &amp; Warm-Up Analysis</text>
+
+  <g font-family="Consolas, monospace" font-size="14">
+    <rect x="82" y="156" width="185" height="110" rx="12" fill="#171f30" stroke="#FF8C00" stroke-opacity="0.4"/>
+    <text x="174" y="192" fill="#ffb347" text-anchor="middle" font-weight="700">Arrival Stream</text>
+    <text x="174" y="218" fill="#cbd5e1" text-anchor="middle">PRNG Seed Engine</text>
+    <text x="174" y="242" fill="#94a3b8" text-anchor="middle">Inter-Arrival Δt</text>
+
+    <rect x="308" y="156" width="185" height="110" rx="12" fill="#171f30" stroke="#FF8C00" stroke-opacity="0.6"/>
+    <text x="400" y="192" fill="#ffb347" text-anchor="middle" font-weight="700">Queue Discipline</text>
+    <text x="400" y="218" fill="#f8fafc" text-anchor="middle">FCFS • LCFS</text>
+    <text x="400" y="242" fill="#f8fafc" text-anchor="middle">Priority Queue</text>
+
+    <rect x="534" y="156" width="185" height="110" rx="12" fill="#171f30" stroke="#22c55e" stroke-opacity="0.5"/>
+    <text x="626" y="192" fill="#22c55e" text-anchor="middle" font-weight="700">N-Server Pool</text>
+    <text x="626" y="218" fill="#cbd5e1" text-anchor="middle">Utilization ρ</text>
+    <text x="626" y="242" fill="#94a3b8" text-anchor="middle">Wait &amp; Idle Stats</text>
+  </g>
+
+  <rect x="82" y="296" width="637" height="74" rx="12" fill="#090c12" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="104" y="326" fill="#f8fafc" font-family="Consolas, monospace" font-size="14">Metrics: Avg Waiting Time (Wq) | Avg System Time (W) | Server Utilization | Warm-up (k)</text>
+  <text x="104" y="350" fill="#FF8C00" font-family="Consolas, monospace" font-size="13">Status: Simulation converged across multi-server priority queues</text>
+</svg>

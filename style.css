@@ -406,7 +406,8 @@ body {
 
 .about h3,
 .contact h3,
-.projects h3 {
+.projects h3,
+.skills-section h3 {
     font-family: var(--font-display);
     font-size: clamp(1.35rem, 2.5vw, 1.85rem);
     margin-bottom: 0.6rem;
@@ -495,6 +496,120 @@ body {
     background: linear-gradient(90deg, transparent, rgba(255, 140, 0, 0.35), transparent);
 }
 
+/* --- Technical Skills Section --- */
+.skills-section {
+    margin-bottom: 2rem;
+}
+
+.skills-header {
+    margin-bottom: 2rem;
+}
+
+.skills-subtitle {
+    color: var(--text-gray);
+    font-size: 0.98rem;
+    max-width: 640px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+    gap: 1.5rem;
+}
+
+.skill-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 16px 36px -12px rgba(255, 140, 0, 0.18), 0 6px 18px rgba(0, 0, 0, 0.35);
+    @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(-5px);
+    }
+}
+
+@media (min-width: 720px) {
+    .skill-card-wide {
+        grid-column: 1 / -1;
+    }
+
+    .skill-list-columns {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 2rem;
+    }
+}
+
+.skill-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.skill-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255, 140, 0, 0.12);
+    border: 1px solid rgba(255, 140, 0, 0.3);
+    color: var(--primary-orange);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.skill-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.skill-card-header h4 {
+    font-family: var(--font-display);
+    font-size: 1.18rem;
+    color: var(--text-white);
+    line-height: 1.3;
+}
+
+.skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.skill-list li {
+    position: relative;
+    padding-inline-start: 1.25rem;
+    color: var(--text-gray);
+    font-size: 0.93rem;
+    line-height: 1.55;
+}
+
+.skill-list li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.58em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-orange), var(--primary-amber));
+    box-shadow: 0 0 8px rgba(255, 140, 0, 0.55);
+}
+
 /* --- Projects Section --- */
 .projects-header {
     display: flex;
@@ -545,6 +660,7 @@ body {
 .filter-bar {
     display: flex;
     flex-wrap: wrap;
+    flex-wrap: balance;
     gap: 0.65rem;
     margin-bottom: 2.25rem;
 }
@@ -692,8 +808,39 @@ body {
 .tech-tags {
     display: flex;
     flex-wrap: wrap;
+    flex-wrap: balance;
     gap: 6px;
     margin-bottom: 1.2rem;
+}
+
+/* Credential Verification Link */
+.credential-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.verify-badge-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(34, 197, 94, 0.12);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.verify-badge-link:hover {
+    background: #22c55e;
+    color: #080a0f;
 }
 
 .tech-tags span {

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ronin Forge - Project Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+    <nav class="navbar" aria-label="Primary navigation">
+        <div class="logo-container">
+            <a href="index.html" class="logo-link">
+                <img class="logo-placeholder" src="./assets/wakil.png" alt="Mohamed Adel Elwakil logo">
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#skills">Skills</a></li>
+            <li><a href="index.html#projects" class="active">Projects</a></li>
+            <li><a href="info.html">Credentials</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <span class="section-eyebrow">Full-Stack Web Application</span>
+            <h1>Ronin <span class="gradient-name">Forge</span></h1>
+            <h2 class="accent-text">Node.js, Express.js &amp; SQLite E-Commerce Store</h2>
+            <p style="color: var(--text-gray); max-width: 640px;">
+                A full-stack e-commerce platform crafted for collector blades, featuring a Node.js + Express REST API, SQLite relational database for real-time product inventory and user accounts, authentication flows, and a dark editorial storefront.
+            </p>
+        </div>
+    </header>
+
+    <main class="prj">
+        <section class="about" style="max-width: 900px; margin: 0 auto;">
+            <h3>Project Overview &amp; Architecture</h3>
+            <p>Built end-to-end with <strong>Express.js</strong> and <strong>SQLite3</strong> (<code>ronin_forge.db</code>), Ronin Forge manages structured relational tables for users and product catalogs with automated database seeding, REST endpoints for catalog retrieval, login/signup pages, and responsive product detail views.</p>
+        </section>
+
+        <hr class="divider">
+
+        <section class="projects">
+            <h3 style="padding: 20px; text-align: center; font-size: 1.8rem;">Project Showcase</h3>
+
+            <div class="gallery-wrapper" style="max-width: 900px; margin: 0 auto; padding: 0 20px;">
+                <div class="main-display-container" style="margin-bottom: 20px;">
+                    <div class="project-card" style="height: 500px; cursor: pointer;" onclick="openModal()">
+                        <img id="expandedImg" src="./assets/ronin-home.png" alt="Ronin Forge main hero banner view" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    </div>
+                </div>
+
+                <div class="thumbnail-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+                    <div class="project-card" style="height: 140px; cursor: pointer;">
+                        <img src="./assets/ronin-home.png" alt="Ronin Forge storefront hero visual" style="width:100%; height:100%; object-fit:cover;" onclick="changeImage(this)">
+                    </div>
+                    <div class="project-card" style="height: 140px; cursor: pointer;">
+                        <img src="./assets/ronin-1.png" alt="Citadel Ocean Katana product listing" style="width:100%; height:100%; object-fit:cover;" onclick="changeImage(this)">
+                    </div>
+                    <div class="project-card" style="height: 140px; cursor: pointer;">
+                        <img src="./assets/ronin-2.png" alt="Cold Steel Emperor Katana product listing" style="width:100%; height:100%; object-fit:cover;" onclick="changeImage(this)">
+                    </div>
+                    <div class="project-card" style="height: 140px; cursor: pointer;">
+                        <img src="./assets/ronin-3.jpg" alt="The Shogun's Heir collector showcase" style="width:100%; height:100%; object-fit:cover;" onclick="changeImage(this)">
+                    </div>
+                    <div class="project-card" style="height: 140px; cursor: pointer;">
+                        <img src="./assets/ronin-4.png" alt="Ronin Forge contact page banner" style="width:100%; height:100%; object-fit:cover;" onclick="changeImage(this)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="center-btn">
+            <a href="index.html" class="main-btn">← Back to Home</a>
+        </div>
+    </main>
+
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="img01" alt="Expanded Ronin Forge screenshot">
+    </div>
+
+    <footer class="modern-footer">
+        <div class="footer-content">
+            <h3 class="footer-heading">Let's Connect</h3>
+            <p class="footer-text">Interested in my work or have a project in mind? I'm always open to discussing new opportunities and ideas.</p>
+
+            <div class="contact-cards">
+                <a href="mailto:mohmedelwakil993@gmail.com" class="contact-card">
+                    <div class="contact-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"/>
+                        </svg>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-label">Email Me</span>
+                        <span class="contact-value">mohmedelwakil993@gmail.com</span>
+                    </div>
+                </a>
+
+                <a href="tel:+201157460613" class="contact-card">
+                    <div class="contact-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20.01 15.38C18.78 15.38 17.59 15.18 16.5 14.82C16.15 14.7 15.77 14.79 15.5 15.06L13.21 17.35C10.38 15.93 8.06 13.62 6.64 10.79L8.94 8.5C9.21 8.23 9.3 7.85 9.18 7.5C8.82 6.41 8.62 5.22 8.62 3.99C8.62 3.44 8.18 3 7.63 3H4.19C3.64 3 3 3.24 3 3.99C3 13.38 10.61 21 20.01 21C20.76 21 21 20.36 21 19.81V16.37C21 15.82 20.56 15.38 20.01 15.38Z"/>
+                        </svg>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-label">Call Me</span>
+                        <span class="contact-value">+20 1157460613</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/mohmed-elwakil/" target="_blank" rel="noopener noreferrer" class="social-link">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C13.9 9.94 13.1 10.67 12.65 11.45V10.16H9.8V18.5H12.66V13.84C12.66 12.6 12.89 11.4 14.37 11.4C15.82 11.4 15.84 12.82 15.84 13.92V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.16H5.5V18.5H8.27Z"/>
+                    </svg>
+                    Connect on LinkedIn
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mohamed Adel Elwakil. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function changeImage(imgs) {
+            var expandImg = document.getElementById("expandedImg");
+            expandImg.src = imgs.src;
+            expandImg.alt = imgs.alt;
+            expandImg.style.opacity = 0.8;
+            setTimeout(function () { expandImg.style.opacity = 1; }, 100);
+        }
+
+        function openModal() {
+            var modal = document.getElementById("imageModal");
+            var expandedImg = document.getElementById("expandedImg");
+            var modalImg = document.getElementById("img01");
+            modal.style.display = "flex";
+            modalImg.src = expandedImg.src;
+            modalImg.alt = expandedImg.alt;
+        }
+
+        function closeModal() {
+            document.getElementById("imageModal").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>

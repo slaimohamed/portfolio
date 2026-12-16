@@ -34,8 +34,9 @@
 
         <ul class="nav-links" id="primary-nav">
             <li><a href="#top" class="active">Home</a></li>
+            <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
-            <li><a href="info.html">More Info</a></li>
+            <li><a href="info.html">Credentials</a></li>
             <li><a href="#contact">Contact</a></li>
             <li>
                 <button type="button" class="nav-admin-btn" id="open-admin-btn" aria-label="Open project publisher">
@@ -81,6 +82,109 @@
         <hr class="divider">
 
         <div class="prj">
+            <section class="skills-section" id="skills" aria-labelledby="skills-heading">
+                <div class="skills-header" data-reveal>
+                    <span class="section-eyebrow">Core Competencies</span>
+                    <h3 id="skills-heading">Technical Skills</h3>
+                    <p class="skills-subtitle">Full-stack web, mobile, desktop, cloud, and security engineering across modern languages and frameworks.</p>
+                </div>
+
+                <div class="skills-grid">
+                    <article class="skill-card" aria-labelledby="skill-cat-frontend" data-reveal>
+                        <div class="skill-card-header">
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="16 18 22 12 16 6"></polyline>
+                                    <polyline points="8 6 2 12 8 18"></polyline>
+                                </svg>
+                            </div>
+                            <h4 id="skill-cat-frontend">Frontend Development</h4>
+                        </div>
+                        <ul class="skill-list">
+                            <li>HTML5, CSS3, Tailwind CSS</li>
+                            <li>JavaScript (ES6+), TypeScript</li>
+                            <li>React</li>
+                            <li>Responsive Web Design &amp; UI/UX Prototyping (Figma)</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card" aria-labelledby="skill-cat-backend" data-reveal>
+                        <div class="skill-card-header">
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="3" width="20" height="6" rx="2"></rect>
+                                    <rect x="2" y="15" width="20" height="6" rx="2"></rect>
+                                    <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                    <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                                </svg>
+                            </div>
+                            <h4 id="skill-cat-backend">Backend &amp; Desktop Development</h4>
+                        </div>
+                        <ul class="skill-list">
+                            <li>C#, .NET, ASP.NET Core MVC, Entity Framework Core</li>
+                            <li>Node.js, Express.js, REST APIs, Socket.io</li>
+                            <li>Python</li>
+                            <li>Software Design Patterns &amp; Object-Oriented Software Engineering (OOSE)</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card" aria-labelledby="skill-cat-mobile" data-reveal>
+                        <div class="skill-card-header">
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                                </svg>
+                            </div>
+                            <h4 id="skill-cat-mobile">Mobile Development</h4>
+                        </div>
+                        <ul class="skill-list">
+                            <li>Flutter &amp; Dart</li>
+                            <li>Google Play Store Deployment &amp; App Release Management</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card" aria-labelledby="skill-cat-db" data-reveal>
+                        <div class="skill-card-header">
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                </svg>
+                            </div>
+                            <h4 id="skill-cat-db">Databases &amp; Cloud Services</h4>
+                        </div>
+                        <ul class="skill-list">
+                            <li>PostgreSQL, Microsoft SQL Server, SQLite</li>
+                            <li>Prisma ORM</li>
+                            <li>Firebase (Firestore, Authentication, Hosting)</li>
+                            <li>Oracle Cloud &amp; Cloud Deployment</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card skill-card-wide" aria-labelledby="skill-cat-tools" data-reveal>
+                        <div class="skill-card-header">
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                            </div>
+                            <h4 id="skill-cat-tools">Developer Tools, Networking &amp; Security</h4>
+                        </div>
+                        <ul class="skill-list skill-list-columns">
+                            <li>Git &amp; GitHub (Version Control, Pull Requests, GitHub Pages, Workflows)</li>
+                            <li>VS Code, Visual Studio Community, Microsoft Project</li>
+                            <li>Cisco Packet Tracer (VLANs, Inter-VLAN Routing, Network Security)</li>
+                            <li>Cryptography &amp; Information Security (AES, DES, SHA-1, Playfair, Affine)</li>
+                            <li>Software Testing, Requirements Engineering, Data Warehousing &amp; Data Science (Python)</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <hr class="divider">
+
             <section class="projects" id="projects" aria-labelledby="projects-heading">
                 <div class="projects-header" data-reveal>
                     <div>
@@ -99,6 +203,7 @@
                     <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
                     <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
                     <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
+                    <button type="button" class="filter-btn" data-filter="security" aria-pressed="false">Security &amp; Python</button>
                     <button type="button" class="filter-btn" data-filter="networking" aria-pressed="false">Networking</button>
                     <button type="button" class="filter-btn" data-filter="games" aria-pressed="false">Games</button>
                 </div>
@@ -111,11 +216,26 @@
                         </div>
                         <div class="project-info">
                             <h4>Hexa Xotics</h4>
-                            <p>An exotic car marketplace platform featuring high-end vehicle listings and custom branding.</p>
+                            <p>Full-stack exotic car marketplace platform featuring vehicle inventory management, custom branding, and SQLite backend.</p>
                             <div class="tech-tags">
-                                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                                <span>HTML/CSS</span><span>JavaScript</span><span>Node.js</span><span>SQLite</span>
                             </div>
                             <a href="project-hexa.html" class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="web" data-reveal>
+                        <div class="project-img-placeholder">
+                            <span class="category-badge">Web</span>
+                            <img src="./assets/ronin-home.png" alt="Ronin Forge full-stack e-commerce katana store preview">
+                        </div>
+                        <div class="project-info">
+                            <h4>Ronin Forge</h4>
+                            <p>Full-stack e-commerce storefront for hand-forged collector blades powered by an Express.js REST API, user auth, and SQLite inventory.</p>
+                            <div class="tech-tags">
+                                <span>Node.js</span><span>Express.js</span><span>SQLite</span><span>REST API</span>
+                            </div>
+                            <a href="project-ronin.html" class="project-link">View Project <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
 
@@ -131,6 +251,21 @@
                                 <span>Flutter</span><span>Dart</span><span>Google Play</span>
                             </div>
                             <a href="elmushaf.html" class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="security" data-reveal>
+                        <div class="project-img-placeholder">
+                            <span class="category-badge">Security</span>
+                            <img src="./assets/crypto-suite.svg" alt="CryptoSuite Python cryptography and discrete-event simulation desktop toolkit">
+                        </div>
+                        <div class="project-info">
+                            <h4>CryptoSuite &amp; Queue Simulator</h4>
+                            <p>CustomTkinter Python desktop suite implementing AES, DES, RSA, RC4, Playfair, SHA-256/SHA-1/MD5 from scratch, plus a multi-server queue simulator.</p>
+                            <div class="tech-tags">
+                                <span>Python</span><span>AES / DES / RSA</span><span>SHA-256</span><span>CustomTkinter</span>
+                            </div>
+                            <a href="project-security.html" class="project-link">View Project <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
 
@@ -181,7 +316,7 @@
                 </div>
 
                 <div class="center-btn" data-reveal>
-                    <a href="info.html" class="main-btn">View More Info</a>
+                    <a href="info.html" class="main-btn">View CV &amp; Certifications</a>
                 </div>
             </section>
         </div>

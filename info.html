@@ -3,90 +3,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohamed Adel - Credentials</title>
+    <title>Mohamed Adel - Credentials &amp; Certifications</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="home.css">
 </head>
 <body>
 
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary navigation">
         <div class="logo-container">
-            <a href="index.html">
-                <img class="logo-placeholder" src="./assets/wakil.png" alt="Mohamed Adel">
+            <a href="index.html" class="logo-link" aria-label="Mohamed Adel Elwakil Home">
+                <img class="logo-placeholder" src="./assets/wakil.png" alt="Mohamed Adel Elwakil logo">
             </a>
         </div>
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
-            <li style="padding-right: 30px;"><a href="#" class="active">Credentials</a></li>
+            <li><a href="index.html#skills">Skills</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="info.html" class="active">Credentials</a></li>
         </ul>
     </nav>
 
     <header class="hero">
-        <div class="hero-content" style="padding: 20px;">
-            <h1 class="accent-text">Credentials</h1>
-            <h2>Certifications & Professional CV</h2>
+        <div class="hero-content">
+            <span class="section-eyebrow">Verified Achievements</span>
+            <h1>Credentials &amp; <span class="gradient-name">Certifications</span></h1>
+            <h2 class="accent-text">Professional CV &amp; Industry Certificates</h2>
         </div>
     </header>
 
-    <div class="prj">
-        <section class="projects">
-            <div class="credential-stack" style="display: flex; flex-direction: column; gap: 40px; align-items: center; padding-bottom: 50px;">
-                
-                <div class="project-card" style="width: 100%; max-width: 800px; cursor: pointer;" onclick="openCredentialModal('./assets/cv.png')">
-                    <div class="project-img-placeholder" style="height: 400px;">
-                        <img src="./assets/cv.png" alt="Professional CV" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
+    <main class="prj">
+        <section class="projects" aria-labelledby="cv-section-heading">
+            <h3 id="cv-section-heading" style="margin-bottom: 1.5rem;">Professional Curriculum Vitae</h3>
+            <div class="credential-stack" style="display: flex; flex-direction: column; gap: 36px; align-items: center; padding-bottom: 20px;">
+                <article class="project-card" style="width: 100%; max-width: 860px; cursor: pointer;" onclick="openCredentialModal('./assets/cv.png', 'Mohamed Adel Elwakil Professional CV')">
+                    <div class="project-img-placeholder" style="height: 420px;">
+                        <span class="category-badge">Resume / CV</span>
+                        <img src="./assets/cv.png" alt="Mohamed Adel Elwakil Professional CV" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
                     </div>
                     <div class="project-info">
-                        <h4>CV</h4>
-                        <p>Detailed overview of my technical skills, education at Ahram Canadian University, and project experience.</p>
-                        <span class="project-link">Click to View Full CV →</span>
+                        <h4>Mohamed Adel Elwakil — CV</h4>
+                        <p>Detailed overview of my technical skills, Computer Science education at Ahram Canadian University, and software engineering project experience.</p>
+                        <span class="project-link">Click to View Full CV <span aria-hidden="true">→</span></span>
                     </div>
-                </div>
+                </article>
+            </div>
+        </section>
 
-                <div class="project-card" style="width: 100%; max-width: 800px; cursor: pointer;" onclick="openCredentialModal('./assets/ce1.png')">
-                    <div class="project-img-placeholder" style="height: 400px;">
-                        <img src="./assets/ce1.png" alt="Certificate 1" style="width: 100%; height: 100%; object-fit: cover;">
+        <hr class="divider">
+
+        <section class="projects" aria-labelledby="certs-section-heading">
+            <h3 id="certs-section-heading" style="margin-bottom: 1.5rem;">Certifications (5)</h3>
+
+            <div class="project-grid">
+                <article class="project-card">
+                    <div class="project-img-placeholder" style="height: 240px; cursor: pointer;" onclick="openCredentialModal('./assets/cert-microsoft-fullstack.png', 'Microsoft Foundations of Coding Full-Stack Certificate')">
+                        <span class="category-badge">Microsoft • Coursera</span>
+                        <img src="./assets/cert-microsoft-fullstack.png" alt="Microsoft Foundations of Coding Full-Stack certificate issued via Coursera">
                     </div>
                     <div class="project-info">
-                        <h4> Certification I</h4>
-                        <p>Certification for mobile development using react</p>
-                        <span class="project-link">Click to View Certificate →</span>
+                        <h4>Foundations of Coding Full-Stack</h4>
+                        <p>Authorized by Microsoft and offered through Coursera — covers full-stack software development principles and architecture (Oct 2026).</p>
+                        <div class="tech-tags">
+                            <span>Microsoft</span><span>Full-Stack</span><span>Coursera</span>
+                        </div>
+                        <div class="credential-actions">
+                            <button type="button" class="secondary-btn" style="padding: 7px 14px; font-size: 0.84rem;" onclick="openCredentialModal('./assets/cert-microsoft-fullstack.png', 'Microsoft Foundations of Coding Full-Stack Certificate')">View Certificate</button>
+                            <a href="https://coursera.org/verify/DTU4B1ZABVSC" target="_blank" rel="noopener noreferrer" class="verify-badge-link">Verify Credential ↗</a>
+                        </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card" style="width: 100%; max-width: 800px; cursor: pointer;" onclick="openCredentialModal('./assets/ce2.jpeg')">
-                    <div class="project-img-placeholder" style="height: 400px;">
-                        <img src="./assets/ce2.jpeg" alt="Certificate 2" style="width: 100%; height: 100%; object-fit: cover;">
+                <article class="project-card">
+                    <div class="project-img-placeholder" style="height: 240px; cursor: pointer;" onclick="openCredentialModal('./assets/cert-microsoft-csharp.png', 'Microsoft Introduction to Programming With C# Certificate')">
+                        <span class="category-badge">Microsoft • Coursera</span>
+                        <img src="./assets/cert-microsoft-csharp.png" alt="Microsoft Introduction to Programming With C# certificate issued via Coursera">
                     </div>
                     <div class="project-info">
-                        <h4> Certification II</h4>
-                        <p>Certification fot FrontEnd development using react</p>
-                        <span class="project-link">Click to View Certificate →</span>
+                        <h4>Introduction to Programming With C#</h4>
+                        <p>Authorized by Microsoft and offered through Coursera — C# programming, object-oriented fundamentals, and .NET development (Nov 2026).</p>
+                        <div class="tech-tags">
+                            <span>Microsoft</span><span>C#</span><span>.NET</span>
+                        </div>
+                        <div class="credential-actions">
+                            <button type="button" class="secondary-btn" style="padding: 7px 14px; font-size: 0.84rem;" onclick="openCredentialModal('./assets/cert-microsoft-csharp.png', 'Microsoft Introduction to Programming With C# Certificate')">View Certificate</button>
+                            <a href="https://coursera.org/verify/4T5QS51WSUL0" target="_blank" rel="noopener noreferrer" class="verify-badge-link">Verify Credential ↗</a>
+                        </div>
                     </div>
-                </div>
+                </article>
 
+                <article class="project-card">
+                    <div class="project-img-placeholder" style="height: 240px; cursor: pointer;" onclick="openCredentialModal('./assets/cert-powerbi.png', 'MS Power BI Hands-on for Industry Intermediate Certificate')">
+                        <span class="category-badge">PSU MOOC</span>
+                        <img src="./assets/cert-powerbi.png" alt="MS Power BI Hands-on for Industry Intermediate certificate issued by Prince of Songkla University">
+                    </div>
+                    <div class="project-info">
+                        <h4>MS Power BI Hands-on for Industry (Intermediate)</h4>
+                        <p>Issued by Prince of Songkla University (PSU MOOC) — business intelligence dashboards, data modeling, and analytics (Dec 2026).</p>
+                        <div class="tech-tags">
+                            <span>Power BI</span><span>Data Analytics</span><span>BI Dashboards</span>
+                        </div>
+                        <div class="credential-actions">
+                            <button type="button" class="secondary-btn" style="padding: 7px 14px; font-size: 0.84rem;" onclick="openCredentialModal('./assets/cert-powerbi.png', 'MS Power BI Hands-on for Industry Intermediate Certificate')">View Certificate</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-img-placeholder" style="height: 240px; cursor: pointer;" onclick="openCredentialModal('./assets/ce1.png', 'Mobile Development Using React Native Certificate')">
+                        <span class="category-badge">Mobile Dev</span>
+                        <img src="./assets/ce1.png" alt="Certification for mobile development using React">
+                    </div>
+                    <div class="project-info">
+                        <h4>Mobile Development Certification</h4>
+                        <p>Certification for building cross-platform mobile applications and modern UI workflows using React ecosystems.</p>
+                        <div class="tech-tags">
+                            <span>React</span><span>Mobile UI</span>
+                        </div>
+                        <div class="credential-actions">
+                            <button type="button" class="secondary-btn" style="padding: 7px 14px; font-size: 0.84rem;" onclick="openCredentialModal('./assets/ce1.png', 'Mobile Development Using React Certificate')">View Certificate</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-img-placeholder" style="height: 240px; cursor: pointer;" onclick="openCredentialModal('./assets/ce2.jpeg', 'Frontend Development Using React Certificate')">
+                        <span class="category-badge">Frontend Dev</span>
+                        <img src="./assets/ce2.jpeg" alt="Certification for Frontend development using React">
+                    </div>
+                    <div class="project-info">
+                        <h4>FrontEnd Development with React</h4>
+                        <p>Certification focused on modern component-driven frontend architecture, state management, and responsive web interfaces.</p>
+                        <div class="tech-tags">
+                            <span>React</span><span>JavaScript</span><span>Frontend</span>
+                        </div>
+                        <div class="credential-actions">
+                            <button type="button" class="secondary-btn" style="padding: 7px 14px; font-size: 0.84rem;" onclick="openCredentialModal('./assets/ce2.jpeg', 'Frontend Development Using React Certificate')">View Certificate</button>
+                        </div>
+                    </div>
+                </article>
             </div>
 
             <div class="center-btn">
-                <a href="index.html" style="text-decoration: none;">
-                    <button class="main-btn">Back to Portfolio</button>
-                </a>
+                <a href="index.html" class="main-btn">← Back to Portfolio</a>
             </div>
         </section>
-    </div>
+    </main>
 
     <div id="imageModal" class="modal" onclick="closeModal()">
         <span class="close-modal">&times;</span>
         <img class="modal-content" id="img01" alt="Expanded credential or certificate preview">
     </div>
 
-   <footer class="modern-footer">
+    <footer class="modern-footer">
         <div class="footer-content">
             <h3 class="footer-heading">Let's Connect</h3>
             <p class="footer-text">Interested in my work or have a project in mind? I'm always open to discussing new opportunities and ideas.</p>
-            
+
             <div class="contact-cards">
                 <a href="mailto:mohmedelwakil993@gmail.com" class="contact-card">
-                    <div class="contact-icon">
+                    <div class="contact-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"/>
                         </svg>
@@ -98,7 +175,7 @@
                 </a>
 
                 <a href="tel:+201157460613" class="contact-card">
-                    <div class="contact-icon">
+                    <div class="contact-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path d="M20.01 15.38C18.78 15.38 17.59 15.18 16.5 14.82C16.15 14.7 15.77 14.79 15.5 15.06L13.21 17.35C10.38 15.93 8.06 13.62 6.64 10.79L8.94 8.5C9.21 8.23 9.3 7.85 9.18 7.5C8.82 6.41 8.62 5.22 8.62 3.99C8.62 3.44 8.18 3 7.63 3H4.19C3.64 3 3 3.24 3 3.99C3 13.38 10.61 21 20.01 21C20.76 21 21 20.36 21 19.81V16.37C21 15.82 20.56 15.38 20.01 15.38Z"/>
                         </svg>
@@ -111,31 +188,36 @@
             </div>
 
             <div class="social-links">
-                <a href="https://www.linkedin.com/in/mohamed-elwakil" target="_blank" class="social-link">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <a href="https://www.linkedin.com/in/mohmed-elwakil/" target="_blank" rel="noopener noreferrer" class="social-link">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C13.9 9.94 13.1 10.67 12.65 11.45V10.16H9.8V18.5H12.66V13.84C12.66 12.6 12.89 11.4 14.37 11.4C15.82 11.4 15.84 12.82 15.84 13.92V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.16H5.5V18.5H8.27Z"/>
                     </svg>
                     Connect on LinkedIn
                 </a>
             </div>
         </div>
-        
+
         <div class="footer-bottom">
             <p>&copy; 2026 Mohamed Adel Elwakil. All rights reserved.</p>
         </div>
     </footer>
 
     <script>
-        function openCredentialModal(imgSrc) {
+        function openCredentialModal(imgSrc, altText) {
             var modal = document.getElementById("imageModal");
             var modalImg = document.getElementById("img01");
             modal.style.display = "flex";
             modalImg.src = imgSrc;
+            if (altText) modalImg.alt = altText;
         }
 
         function closeModal() {
             document.getElementById("imageModal").style.display = "none";
         }
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") closeModal();
+        });
     </script>
 
 </body>
