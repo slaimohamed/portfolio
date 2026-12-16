@@ -1,0 +1,2 @@
+/* Imports the primary portfolio stylesheet so existing project subpages stay synced */
+@import url('./style.css');

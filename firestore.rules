@@ -1,0 +1,146 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: projects
+// Document ID: {projectId} (auto-generated or slug)
+// Fields:
+//   - title: string (required, 1..100 chars) - Project title
+//   - category: string (required, enum: ['web', 'mobile', 'networking', 'games', 'other']) - Project category
+//   - description: string (required, 1..600 chars) - Project summary/description
+//   - techStack: list (optional, max 8 items) - Technologies used
+//   - imageUrl: string (optional, max 500 chars) - Cover image URL
+//   - projectUrl: string (optional, max 500 chars) - Live demo or repository URL
+//   - ownerUid: string (required, immutable, must match request.auth.uid) - Creator UID
+//   - createdAt: timestamp (required, immutable) - Creation timestamp
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user is the portfolio admin
+    function isAdmin() {
+      return isAuthenticated() &&
+             request.auth.token.email == 'mohmedelwakil993@gmail.com';
+    }
+
+    // Check if user owns the resource based on its ownerUid field
+    function isDocOwner() {
+      return isAuthenticated() &&
+             request.auth.uid == resource.data.ownerUid;
+    }
+
+    // Ensure ownerUid is not modified on update
+    function uidNotModified() {
+      return !('ownerUid' in request.resource.data) ||
+             request.resource.data.ownerUid == resource.data.ownerUid;
+    }
+
+    // Validate that the document contains only allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that all required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate string length bounds
+    function validStringLength(data, field, minLen, maxLen) {
+      return data[field] is string &&
+             data[field].size() >= minLen &&
+             data[field].size() <= maxLen;
+    }
+
+    // Validate optional string field (if present, must be string within max length)
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) ||
+             (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    // Validate optional list field (if present, must be list within max size)
+    function isValidOptionalList(data, field, maxSize) {
+      return !(field in data) ||
+             (data[field] is list && data[field].size() <= maxSize);
+    }
+
+    // Validate that immutable fields have not changed on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidProject(data) {
+      return hasOnlyAllowedFields([
+               'title',
+               'category',
+               'description',
+               'techStack',
+               'imageUrl',
+               'projectUrl',
+               'ownerUid',
+               'createdAt'
+             ]) &&
+             hasRequiredFields([
+               'title',
+               'category',
+               'description',
+               'ownerUid',
+               'createdAt'
+             ]) &&
+             validStringLength(data, 'title', 1, 100) &&
+             data.category is string &&
+             data.category in ['web', 'mobile', 'networking', 'games', 'other'] &&
+             validStringLength(data, 'description', 1, 600) &&
+             data.ownerUid is string &&
+             data.ownerUid == request.auth.uid &&
+             data.createdAt is timestamp &&
+             isValidOptionalList(data, 'techStack', 8) &&
+             isValidOptionalString(data, 'imageUrl', 500) &&
+             isValidOptionalString(data, 'projectUrl', 500);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /projects/{projectId} {
+      // Public portfolio visitors can read published projects
+      allow read: if true;
+
+      // Only the authenticated admin can create, update, or delete their projects
+      allow create: if isAdmin() &&
+                       isValidProject(request.resource.data);
+
+      allow update: if isAdmin() &&
+                       isDocOwner() &&
+                       uidNotModified() &&
+                       areImmutableFieldsUnchanged(['ownerUid', 'createdAt']) &&
+                       isValidProject(request.resource.data);
+
+      allow delete: if isAdmin() &&
+                       isDocOwner();
+    }
+
+    // Default deny all other collections and documents
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mohamed Adel Elwakil — FrontEnd Developer & Computer Science Student portfolio showcasing web, mobile, networking, and game projects.">
+    <title>Mohamed Adel - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <nav class="navbar" aria-label="Primary navigation">
+        <div class="logo-container">
+            <a href="index.html" class="logo-link" aria-label="Mohamed Adel Elwakil Home">
+                <img class="logo-placeholder" src="./assets/wakil.png" alt="Mohamed Adel Elwakil logo">
+            </a>
+        </div>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+            <span class="nav-toggle-bar" aria-hidden="true"></span>
+            <span class="nav-toggle-bar" aria-hidden="true"></span>
+            <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+
+        <ul class="nav-links" id="primary-nav">
+            <li><a href="#top" class="active">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="info.html">More Info</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li>
+                <button type="button" class="nav-admin-btn" id="open-admin-btn" aria-label="Open project publisher">
+                    <span class="admin-dot" id="admin-status-dot" aria-hidden="true"></span>
+                    <span id="open-admin-label">Publish</span>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="top">
+        <div class="hero-content" data-reveal>
+            <div class="status-badge">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Available for Projects &amp; Collaborations</span>
+            </div>
+            <h1>Mohamed Adel <span class="gradient-name">Elwakil</span></h1>
+            <h2 class="accent-text">FrontEnd Developer <span class="pipe" aria-hidden="true">|</span> CS Student</h2>
+
+            <section class="about" aria-labelledby="about-heading">
+                <h3 id="about-heading">About Me</h3>
+                <p>Computer Science student at Ahram Canadian University specializing in modern
+                    web and mobile solutions. Passionate about building scalable applications with clean code and high
+                    performance.</p>
+            </section>
+
+            <div class="hero-actions">
+                <a href="#projects" class="main-btn">Explore Projects</a>
+                <a href="#contact" class="secondary-btn">Let's Connect</a>
+            </div>
+        </div>
+
+        <div class="hero-image" data-reveal>
+            <div class="image-ring">
+                <div class="image-circle">
+                    <img src="./assets/alone.png" alt="Portrait of Mohamed Adel Elwakil">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <hr class="divider">
+
+        <div class="prj">
+            <section class="projects" id="projects" aria-labelledby="projects-heading">
+                <div class="projects-header" data-reveal>
+                    <div>
+                        <span class="section-eyebrow">Selected Work</span>
+                        <h3 id="projects-heading">Featured Projects</h3>
+                    </div>
+                    <button type="button" class="publish-trigger-btn" id="section-publish-btn">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                        <span>Add Project</span>
+                    </button>
+                </div>
+
+                <div class="filter-bar" role="group" aria-label="Filter projects by category" data-reveal>
+                    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+                    <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
+                    <button type="button" class="filter-btn" data-filter="networking" aria-pressed="false">Networking</button>
+                    <button type="button" class="filter-btn" data-filter="games" aria-pressed="false">Games</button>
+                </div>
+
+                <div class="project-grid" id="project-grid">
+                    <article class="project-card" data-category="web" data-reveal>
+                        <div class="project-img-placeholder">
+                            <span class="category-badge">Web</span>
+                            <img src="./assets/hexa.png" alt="Hexa Xotics exotic car marketplace preview">
+                        </div>
+                        <div class="project-info">
+                            <h4>Hexa Xotics</h4>
+                            <p>An exotic car marketplace platform featuring high-end vehicle listings and custom branding.</p>
+                            <div class="tech-tags">
+                                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                            </div>
+                            <a href="project-hexa.html" class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="mobile" data-reveal>
+                        <div class="project-img-placeholder">
+                            <span class="category-badge">Mobile</span>
+                            <img src="./assets/app_logo.jpg" alt="Al-Quran Al-Kareem Flutter Mushaf app icon">
+                        </div>
+                        <div class="project-info">
+                            <h4>القران الكريم</h4>
+                            <p>A Mushaf app built with Flutter and published on Google Play with clean reading modes.</p>
+                            <div class="tech-tags">
+                                <span>Flutter</span><span>Dart</span><span>Google Play</span>
+                            </div>
+                            <a href="elmushaf.html" class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="networking" data-reveal>
+                        <div class="project-img-placeholder">
+                            <span class="category-badge">Networking</span>
+                            <img src="./assets/cisco2.png" alt="Cisco Packet Tracer VLAN network topology">
+                        </div>
+                        <div class="project-info">
+                            <h4>Networking Project</h4>
+                            <p>Designed a secure VLAN infrastructure using Cisco Packet Tracer for university coursework.</p>
+                            <div class="tech-tags">
+                                <span>Cisco</span><span>VLAN</span><span>Routing</span>
+                            </div>
+                            <a href="project-cicco.html" class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="web" data-reveal>
+                        <div class="project-img-placeholder">
+                            <span class="category-badge">Web</span>
+                            <img src="./assets/foody.png" alt="Foody pizza ordering React website">
+                        </div>
+                        <div class="project-info">
+                            <h4>Food Website</h4>
+                            <p>A responsive food website for ordering pizza built with React and modern UI components.</p>
+                            <div class="tech-tags">
+                                <span>React</span><span>CSS</span><span>UI/UX</span>
+                            </div>
+                            <a href="foody.html" class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="games" data-reveal>
+                        <div class="project-img-placeholder">
+                            <span class="category-badge">Games</span>
+                            <img src="./assets/c3.png" alt="C# Offline Games desktop collection">
+                        </div>
+                        <div class="project-info">
+                            <h4>C# Offline Games</h4>
+                            <p>A collection of classic offline games developed using C# and .NET.</p>
+                            <div class="tech-tags">
+                                <span>C#</span><span>.NET</span><span>Desktop</span>
+                            </div>
+                            <a href="offlinegames.html" class="project-link">View Project <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="center-btn" data-reveal>
+                    <a href="info.html" class="main-btn">View More Info</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="modern-footer" id="contact">
+        <div class="footer-content" data-reveal>
+            <h3 class="footer-heading">Let's Connect</h3>
+            <p class="footer-text">Interested in my work or have a project in mind? I'm always open to discussing new opportunities and ideas.</p>
+
+            <div class="contact-cards">
+                <a href="mailto:mohmedelwakil993@gmail.com" class="contact-card">
+                    <div class="contact-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"/>
+                        </svg>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-label">Email Me</span>
+                        <span class="contact-value">mohmedelwakil993@gmail.com</span>
+                    </div>
+                </a>
+
+                <a href="tel:+201157460613" class="contact-card">
+                    <div class="contact-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20.01 15.38C18.78 15.38 17.59 15.18 16.5 14.82C16.15 14.7 15.77 14.79 15.5 15.06L13.21 17.35C10.38 15.93 8.06 13.62 6.64 10.79L8.94 8.5C9.21 8.23 9.3 7.85 9.18 7.5C8.82 6.41 8.62 5.22 8.62 3.99C8.62 3.44 8.18 3 7.63 3H4.19C3.64 3 3 3.24 3 3.99C3 13.38 10.61 21 20.01 21C20.76 21 21 20.36 21 19.81V16.37C21 15.82 20.56 15.38 20.01 15.38Z"/>
+                        </svg>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-label">Call Me</span>
+                        <span class="contact-value">+20 1157460613</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/mohmed-elwakil/" target="_blank" rel="noopener noreferrer" class="social-link">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C13.9 9.94 13.1 10.67 12.65 11.45V10.16H9.8V18.5H12.66V13.84C12.66 12.6 12.89 11.4 14.37 11.4C15.82 11.4 15.84 12.82 15.84 13.92V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.16H5.5V18.5H8.27Z"/>
+                    </svg>
+                    Connect on LinkedIn
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mohamed Adel Elwakil. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Admin Authentication Dialog (Firebase Auth) -->
+    <dialog id="admin-login-dialog" class="portfolio-dialog" closedby="any" aria-labelledby="login-dialog-title">
+        <div class="dialog-header">
+            <h1 id="login-dialog-title">Admin Sign In</h1>
+            <button type="button" class="dialog-close-btn" data-close-dialog="admin-login-dialog" aria-label="Close sign in dialog">&times;</button>
+        </div>
+        <p class="dialog-subtitle">Sign in with your Firebase admin credentials to publish or manage projects.</p>
+        <button type="button" class="google-signin-btn" id="google-signin-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.5 14.6 2.6 12 2.6 6.8 2.6 2.6 6.8 2.6 12s4.2 9.4 9.4 9.4c5.4 0 9-3.8 9-9.2 0-.6-.1-1.1-.2-1.6H12z"/>
+            </svg>
+            <span>Continue with Google</span>
+        </button>
+        <div class="auth-divider"><span>or sign in with email</span></div>
+        <form id="admin-login-form" class="dialog-form" novalidate>
+            <div class="form-field">
+                <label for="admin-email">Admin Email</label>
+                <input type="email" id="admin-email" name="email" autocomplete="username" placeholder="mohmedelwakil993@gmail.com" required autofocus>
+            </div>
+            <div class="form-field">
+                <label for="admin-password">Password</label>
+                <input type="password" id="admin-password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+            </div>
+            <p id="login-error" class="form-error" role="alert" aria-live="polite"></p>
+            <div class="dialog-actions">
+                <button type="button" class="secondary-btn" data-close-dialog="admin-login-dialog">Cancel</button>
+                <button type="submit" class="main-btn" id="login-submit-btn">Sign In</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Publish Project Dialog (Authenticated Admin Only) -->
+    <dialog id="publish-project-dialog" class="portfolio-dialog portfolio-dialog-wide" closedby="any" aria-labelledby="publish-dialog-title">
+        <div class="dialog-header">
+            <div>
+                <h1 id="publish-dialog-title">Publish New Project</h1>
+                <p class="dialog-user-badge" id="signed-in-user-label"></p>
+            </div>
+            <div class="dialog-header-actions">
+                <button type="button" class="signout-btn" id="admin-signout-btn">Sign Out</button>
+                <button type="button" class="dialog-close-btn" data-close-dialog="publish-project-dialog" aria-label="Close publish dialog">&times;</button>
+            </div>
+        </div>
+
+        <form id="publish-project-form" class="dialog-form" novalidate>
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="project-title">Project Title</label>
+                    <input type="text" id="project-title" name="title" maxlength="100" placeholder="e.g., AI Task Manager" required autofocus>
+                </div>
+                <div class="form-field">
+                    <label for="project-category">Category</label>
+                    <select id="project-category" name="category" required>
+                        <option value="web">Web</option>
+                        <option value="mobile">Mobile</option>
+                        <option value="networking">Networking</option>
+                        <option value="games">Games</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label for="project-description">Description</label>
+                <textarea id="project-description" name="description" rows="3" maxlength="600" placeholder="Describe what you built and the impact..." required></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="project-tech">Tech Stack (comma separated)</label>
+                    <input type="text" id="project-tech" name="techStack" placeholder="React, Firebase, CSS">
+                </div>
+                <div class="form-field">
+                    <label for="project-image">Image URL or Asset Path</label>
+                    <input type="text" id="project-image" name="imageUrl" maxlength="500" placeholder="./assets/banner.png or https://...">
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label for="project-url">Project Link (optional)</label>
+                <input type="url" id="project-url" name="projectUrl" maxlength="500" placeholder="https://github.com/... or project-page.html">
+            </div>
+
+            <p id="publish-error" class="form-error" role="alert" aria-live="polite"></p>
+            <div class="dialog-actions">
+                <button type="button" class="secondary-btn" data-close-dialog="publish-project-dialog">Cancel</button>
+                <button type="submit" class="main-btn" id="publish-submit-btn">Publish to Portfolio</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div id="toast-notification" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
